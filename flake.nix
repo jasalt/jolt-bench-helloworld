@@ -29,6 +29,7 @@
 
             JOLT = "${jolt.packages.${system}.jolt}/bin/jolt";
             CHEZ = "${pkgs.chez}/bin/scheme";
+            PETITE = "${pkgs.chez}/bin/petite";
           };
         });
     };
