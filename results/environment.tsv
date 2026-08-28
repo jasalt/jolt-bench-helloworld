@@ -1,0 +1,9 @@
+key	value
+date_utc	2026-08-28T08:22:06Z
+os	Linux 7.1.10-200.fc44.x86_64 x86_64
+cpu	AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics
+jolt	jolt 8fcba79
+chez	10.4.1
+repetitions	30
+jolt_aot_bytes	11983056
+chez_aot_fasl_bytes	1226

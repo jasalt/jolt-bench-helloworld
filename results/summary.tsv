@@ -1,0 +1,5 @@
+mode	median_wall_ms	min_wall_ms	median_peak_rss_MiB	max_peak_rss_MiB
+jolt-interpreted	182.361	174.265	163.80	163.99
+jolt-aot	134.174	122.088	95.19	95.31
+chez-interpreted	52.044	49.328	47.48	47.52
+chez-aot	53.335	48.359	47.39	47.52

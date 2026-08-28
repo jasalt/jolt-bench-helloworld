@@ -87,6 +87,49 @@ The script writes:
 To preserve a published run, copy the result files into a dated, tracked folder
 and document whether the machine was idle and how its CPU governor was set.
 
+## Results from the current run
+
+The checked `results/` snapshot was collected on 2026-08-28 with 30 fresh
+processes per mode on Linux 7.1.10, an AMD Ryzen 7 PRO 7840U, Jolt
+`8fcba79`, and Chez Scheme 10.4.1. The table reproduces
+`results/summary.tsv`:
+
+| Mode               | Median wall | Minimum wall | Median peak RSS | Maximum peak RSS |
+|--------------------|------------:|-------------:|----------------:|-----------------:|
+| Jolt interpreted   |  182.361 ms |   174.265 ms |      163.80 MiB |       163.99 MiB |
+| Jolt optimized AOT |  134.174 ms |   122.088 ms |       95.19 MiB |        95.31 MiB |
+| Chez interpreted   |   52.044 ms |    49.328 ms |       47.48 MiB |        47.52 MiB |
+| Chez optimized AOT |   53.335 ms |    48.359 ms |       47.39 MiB |        47.52 MiB |
+
+### What these numbers show
+
+- **AOT materially reduces Jolt's startup cost.** Its median launch time falls
+  by 48.187 ms, or 26.4%, and median peak RSS falls by 68.61 MiB, or 41.9%,
+  relative to Jolt source execution. Even a hello-world Jolt executable still
+  boots the embedded managed runtime, but it avoids loading the compiler and
+  compiling the application at launch.
+- **Bare Chez has a substantially lower startup floor.** Jolt source execution
+  takes 3.50 times Chez source execution's median time and 3.45 times its median
+  RSS. After optimized AOT, Jolt takes 2.52 times Chez AOT's median time and
+  2.01 times its median RSS. This is expected context for Jolt's larger
+  Clojure-compatible runtime rather than a measure of either language's
+  steady-state execution speed.
+- **Chez AOT does not improve this startup-only workload.** Its 53.335 ms median
+  is 1.291 ms (2.5%) slower than source mode, while the minimum is 0.970 ms
+  faster and RSS is effectively unchanged. The small differences and
+  overlapping raw samples indicate launcher/runtime startup dominates the cost
+  of evaluating this tiny Scheme program; they do not support a meaningful
+  AOT speedup or regression claim.
+- **The Jolt/Chez gap narrows under AOT.** Jolt gains substantially from removing
+  runtime application compilation, whereas hello-world Chez has almost no user
+  work for `compile-program` to optimize. AOT therefore changes the ratio from
+  3.50× to 2.52×, although Chez remains faster and smaller in this test.
+
+The generated Jolt executable is 11,983,056 bytes (11.43 MiB), while the Chez
+fasl is 1,226 bytes. These values are deliberately not presented as a binary
+size contest: the Jolt artifact is self-contained, but the Chez fasl relies on
+the separately installed Chez executable, boot files, and runtime libraries.
+
 ## Interpreting results
 
 For hello world, lower time means faster process startup and lower RSS means a
