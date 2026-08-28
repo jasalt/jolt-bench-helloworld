@@ -1,0 +1,4 @@
+/build/
+/.direnv/
+/.jolt/
+/__pycache__/
